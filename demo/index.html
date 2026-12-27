@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Fracta | Sistema simulado</title><link rel="icon" href="../assets/favicon.png">
+<style>:root{--teal:#0F3D3E;--teal2:#15595B;--gold:#C9A227;--gold2:#E5C255;--cream:#F6F3EA;--ink:#14201F;--muted:#5B6B6A;--line:#DDE5E3;--ok:#1F8A4C;--warn:#B7791F;--bad:#B42318}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#F7F9F9;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top .in{max-width:1120px;margin:0 auto;padding:0 20px;height:62px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.16em;color:var(--teal)}
+.brand img{width:32px;height:32px}
+.nav{display:flex;gap:18px;font-size:14.5px;color:var(--muted);flex:1}
+.nav a:hover{color:var(--teal)}
+.who{font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:12px}
+main{max-width:1120px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:28px;color:var(--teal);letter-spacing:-.01em;margin-bottom:6px}
+h2{font-size:18px;color:var(--teal);margin:26px 0 12px}
+.sub{color:var(--muted);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{color:var(--teal);font-size:18px}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#FBF3D6;color:#7A5F06;margin-bottom:8px}
+.chip.demo{background:#EEF2F2;color:var(--muted);margin-left:6px}
+.bar{height:8px;border-radius:99px;background:#E6ECEC;overflow:hidden;margin:12px 0 6px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--teal);color:#fff;font-weight:700;font-size:14.5px;padding:10px 18px;border-radius:999px}
+.btn.gold{background:var(--gold);color:#1d1600}
+.btn.line{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+.btn.sm{padding:6px 12px;font-size:13px}
+.btn.bad{background:#fff;color:var(--bad);border:1.5px solid var(--bad)}
+form.stack{display:grid;gap:12px;max-width:460px}
+label{font-size:13.5px;font-weight:600;color:var(--teal);display:grid;gap:5px}
+input,select,textarea{font:inherit;padding:10px 12px;border:1px solid #C7D3D2;border-radius:10px;background:#fff;width:100%}
+.check{display:flex;gap:8px;align-items:flex-start;font-weight:500;color:var(--ink)}
+.check input{width:auto;margin-top:4px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th{background:var(--teal);color:#fff;text-align:left;padding:9px 12px;font-size:13px}
+td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.tag{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:#EEF2F2;color:var(--muted)}
+.tag.ok{background:#E3F4EA;color:var(--ok)}.tag.warn{background:#FDF1DC;color:var(--warn)}.tag.bad{background:#FDE7E4;color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:8px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi b{display:block;font-size:24px;color:var(--teal)}.kpi span{font-size:13px;color:var(--muted)}
+.note{background:#FBF3D6;border:1px solid #EAD98F;color:#6A5300;border-radius:12px;padding:12px 14px;font-size:14px;margin:14px 0}
+.err{background:#FDE7E4;border:1px solid #F3B6AE;color:var(--bad);border-radius:12px;padding:12px 14px;font-size:14px;margin:14px 0}
+.okmsg{background:#E3F4EA;border:1px solid #A9DBBE;color:var(--ok);border-radius:12px;padding:12px 14px;font-size:14px;margin:14px 0}
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}
+.inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.inline input{width:140px}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;word-break:break-all;color:var(--muted)}
+footer{max-width:1120px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:12.5px}
+@media(max-width:820px){.two{grid-template-columns:1fr}.nav{display:none}}
+
+.sim{background:var(--gold);color:#1d1600;text-align:center;font-size:13.5px;font-weight:600;padding:7px 14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}.tabs button{border:1px solid var(--line);background:#fff;color:var(--muted);font:inherit;font-size:14px;font-weight:600;padding:8px 15px;border-radius:99px;cursor:pointer}
+.tabs button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.role{display:flex;border:1.5px solid var(--teal);border-radius:99px;overflow:hidden}.role button{border:0;background:#fff;color:var(--teal);font:inherit;font-size:13.5px;font-weight:700;padding:7px 14px;cursor:pointer}.role button.on{background:var(--teal);color:#fff}
+.top .in{justify-content:space-between}.scroll{overflow-x:auto}.card p+p{margin-top:8px}.card ul{padding-left:18px}.card li{margin:5px 0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.stackg{display:grid;gap:18px}h2:first-child{margin-top:0}
+@media(max-width:560px){.top .in{height:auto;padding:10px 16px;flex-wrap:wrap;gap:10px}main{padding:22px 16px 50px}td,th{padding:8px 9px}}
+</style></head><body>
+<div class="sim">Sistema simulado: datos ficticios, sin dinero ni inversiones reales</div>
+<div class="top"><div class="in"><a class="brand" href="../"><img src="../assets/logo.png" alt="">FRACTA</a>
+<div class="role" role="group" aria-label="Ver como"><button data-role="inv">Inversionista</button><button data-role="adm">Administrador</button></div></div></div>
+<main><div class="tabs" id="tabs"></div><div id="msg" aria-live="polite"></div><div id="view"></div></main>
+<footer>Simulación para mostrar el funcionamiento. No constituye oferta de valores ni promesa de rentabilidad. Lo que hagas aquí se guarda solo en este navegador. <button class="btn line sm" id="reset">Reiniciar simulación</button></footer>
+<script>
+const KEY="fracta-demo-1",YO="Tú (inversionista de prueba)";
+const base=()=>({role:"inv",tab:"proyectos",kyc:false,rut:"",sel:0,log:[],subs:[],reg:[],dist:[],
+ p:[{n:"Hotel Costa",c:"Turístico",l:"Litoral central",meta:150000,op:"Operador hotelero",h:{"Inversionista A":60000,"Inversionista B":30000,"Inversionista C":12000},m:[["Permiso de edificación",1],["Fundaciones",1],["Obra gruesa",0],["Terminaciones",0],["Recepción final",0]]},
+  {n:"Edificio Centro",c:"Residencial",l:"Santiago",meta:220000,op:"Administrador de renta",h:{"Inversionista A":52400,"Inversionista D":40000},m:[["Permiso de edificación",1],["Fundaciones",0],["Obra gruesa",0],["Recepción final",0]]},
+  {n:"Campo Sur",c:"Agrícola",l:"Región de Ñuble",meta:80000,op:"Operador agrícola",h:{"Inversionista C":12000},m:[["Compra del campo",1],["Contrato de arriendo",0],["Primera cosecha",0]]}]});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||base()}catch(e){S=base()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const f=(n,d=2)=>Number(n).toLocaleString("es-CL",{maximumFractionDigits:d}),uf=n=>f(n)+" UF",sum=p=>Object.values(p.h).reduce((a,b)=>a+b,0),pct=(a,b)=>b?f(a/b*100)+"%":"0%";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tag=(t,c)=>`<span class="tag ${c||""}">${t}</span>`,log=t=>S.log.unshift([new Date().toLocaleString("es-CL"),S.role=="adm"?"Administrador":"Inversionista",t]);
+const say=(t,bad)=>{document.getElementById("msg").innerHTML=t?`<div class="${bad?"err":"okmsg"}">${esc(t)}</div>`:""};
+function rutOk(r){r=r.replace(/[.\-\s]/g,"").toUpperCase();if(!/^\d{7,8}[\dK]$/.test(r))return false;let s=0,m=2;for(let i=r.length-2;i>=0;i--){s+=r[i]*m;m=m==7?2:m+1}const d=11-s%11;return(d==11?"0":d==10?"K":""+d)==r.slice(-1)}
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+const table=(h,r,e)=>`<div class="scroll"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${r.length?r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join("")}</tr>`).join(""):`<tr><td colspan="${h.length}">${e}</td></tr>`}</tbody></table></div>`;
+const bar=p=>`<div class="bar"><i style="width:${Math.min(100,sum(p)/p.meta*100)}%"></i></div><div class="row"><span>${pct(sum(p),p.meta)} financiado</span><span>Meta ${uf(p.meta)}</span></div>`;
+const pick=()=>`<label style="max-width:320px;margin-bottom:16px">Proyecto<select id="sel">${S.p.map((p,i)=>`<option value="${i}" ${i==S.sel?"selected":""}>${p.n}</option>`).join("")}</select></label>`;
+const T={inv:[["proyectos","Proyectos"],["invertir","Invertir"],["portafolio","Mi portafolio"],["modelo","Cómo funciona"]],
+ adm:[["panel","Panel general"],["propiedad","Propiedad"],["repartos","Repartos"],["hitos","Hitos"],["bitacora","Bitácora"],["modelo","Cómo funciona"]]};
+const V={
+proyectos:()=>`<h1>Proyectos</h1><p class="sub">Elige uno para invertir.</p><div class="grid">${S.p.map((p,i)=>`<div class="card"><span class="chip">${p.c}</span><h3>${p.n}</h3><p class="row">${p.l}</p>${bar(p)}<button class="btn sm" style="margin-top:12px" data-go="${i}">Ver e invertir</button></div>`).join("")}</div>`,
+invertir:()=>{const p=S.p[S.sel];return`<h1>Invertir</h1>${pick()}<div class="two"><div class="card"><h3>${p.n}</h3>${bar(p)}<p style="margin-top:12px">Operador: ${p.op}</p><p>1 token = 1 UF</p><p>Inversionistas: ${Object.keys(p.h).length} de un máximo de 2.000</p></div><div class="card">${S.kyc?`<form class="stack" id="fi"><h3>Firmar inversión</h3><label>Monto (UF)<input id="amt" type="number" min="1" step="1" value="50" required></label><label class="check"><input type="checkbox" id="ok"><span>Acepto el contrato de prueba</span></label><button class="btn gold">Firmar y confirmar</button></form>`:`<form class="stack" id="fk"><h3>Primero verifica tu identidad</h3><p class="row">Simulado: solo se revisa el formato. No uses tu RUT real.</p><label>RUT<input id="rut" value="11.111.111-1" required></label><button class="btn">Verificar</button></form>`}</div></div>`},
+portafolio:()=>{const h=S.p.filter(p=>p.h[YO]),r=S.dist.filter(d=>d.y);return`<h1>Mi portafolio</h1><div class="kpis"><div class="kpi"><b>${uf(h.reduce((a,p)=>a+p.h[YO],0))}</b><span>Invertido</span></div><div class="kpi"><b>${uf(r.reduce((a,d)=>a+d.y,0))}</b><span>Repartos recibidos</span></div><div class="kpi"><b>${h.length}</b><span>Proyectos</span></div></div><h2>Mi propiedad</h2>${table(["Proyecto","Tokens","Participación"],h.map(p=>[p.n,f(p.h[YO]),pct(p.h[YO],sum(p))]),"Todavía no tienes tokens emitidos.")}<h2>Solicitudes</h2>${table(["Proyecto","Monto","Estado"],S.subs.map(s=>[S.p[s.p].n,uf(s.a),s.ok?tag("tokens emitidos","ok"):tag("pago por confirmar","warn")]),"Sin solicitudes.")}${S.subs.some(s=>!s.ok)?`<div class="note">Cambia a "Administrador" y confirma el pago en el Panel general para que se emitan tus tokens.</div>`:""}<h2>Repartos recibidos</h2>${table(["Proyecto","Monto"],r.map(d=>[d.n,uf(d.y)]),"Sin repartos.")}`},
+panel:()=>`<h1>Panel general</h1><div class="kpis"><div class="kpi"><b>${uf(S.p.reduce((a,p)=>a+sum(p),0))}</b><span>Recaudado</span></div><div class="kpi"><b>${new Set(S.p.flatMap(p=>Object.keys(p.h))).size}</b><span>Inversionistas</span></div><div class="kpi"><b>${S.subs.filter(s=>!s.ok).length}</b><span>Pagos por confirmar</span></div></div><h2>Pagos por confirmar</h2>${table(["Proyecto","Inversionista","Monto",""],S.subs.map((s,i)=>[s,i]).filter(x=>!x[0].ok).map(([s,i])=>[S.p[s.p].n,YO,uf(s.a),`<button class="btn sm" data-pay="${i}">Confirmar pago y emitir</button>`]),"No hay pagos pendientes. Haz una inversión como inversionista.")}<h2>Proyectos</h2>${table(["Proyecto","Categoría","Meta","Recaudado","Avance"],S.p.map(p=>[p.n,p.c,uf(p.meta),uf(sum(p)),pct(sum(p),p.meta)]))}`,
+propiedad:()=>{const p=S.p[S.sel];return`<h1>Propiedad</h1><p class="sub">Quién es dueño de cuánto en cada proyecto.</p>${pick()}${table(["Inversionista","Tokens","Participación"],Object.entries(p.h).map(([n,t])=>[n,f(t),pct(t,sum(p))]))}<button class="btn line" id="close" style="margin-top:14px">Cerrar registro y calcular huella</button><h2>Cierres del registro</h2>${table(["Fecha","Proyecto","Huella"],S.reg.map(r=>[r[0],r[1],`<span class="mono">${r[2]}</span>`]),"Sin cierres.")}<p class="row" style="margin-top:8px">La huella cambia si se altera un solo dato. En el sistema real, además, se firma con criptografía post-cuántica y se anota en la blockchain.</p>`},
+repartos:()=>{const p=S.p[S.sel];return`<h1>Repartos</h1><p class="sub">Lo que queda después de gastos se divide según los tokens de cada uno.</p>${pick()}<form class="card inline" id="fd"><label>Ingresos (UF)<input id="ing" type="number" min="1" step="0.01" value="1500" required></label><label>Gastos y administración (UF)<input id="gas" type="number" min="0" step="0.01" value="500" required></label><button class="btn">Repartir</button></form><h2>Repartos realizados</h2>${S.dist.map(d=>`<div class="card" style="margin-bottom:12px"><h3>${d.n}</h3><p>${uf(d.i)} de ingresos − ${uf(d.g)} de gastos = <b>${uf(d.t)} a repartir</b></p>${table(["Inversionista","Participación","Recibe"],d.r.map(x=>[x[0],x[1],uf(x[2])]))}</div>`).join("")||"<p>Sin repartos.</p>"}`},
+hitos:()=>{const p=S.p[S.sel];return`<h1>Hitos</h1><p class="sub">Los fondos se liberan a medida que se cumplen.</p>${pick()}${table(["Hito","Estado",""],p.m.map((m,i)=>[m[0],m[1]?tag("cumplido","ok"):tag("pendiente","warn"),`<button class="btn line sm" data-hito="${i}">${m[1]?"Reabrir":"Marcar cumplido"}</button>`]))}`},
+bitacora:()=>`<h1>Bitácora</h1><p class="sub">Cada acción queda registrada.</p>${table(["Fecha","Quién","Acción"],S.log.map(l=>l.map(esc)),"Sin registros.")}`,
+modelo:()=>`<h1>Cómo funciona el modelo</h1><p class="sub">Modelo propuesto. La estructura definitiva requiere validación legal.</p><div class="stackg">
+<div class="card"><h2>Propiedad</h2><ul><li>Cada proyecto queda en su propia sociedad (SpA), que es la dueña del activo.</li><li>El inversionista no compra una habitación ni un metro cuadrado: adquiere derechos sobre esa sociedad, representados en tokens.</li><li>El registro legal de la sociedad es el que manda; la blockchain es su copia verificable.</li><li>Según el proyecto, el token puede ser deuda (interés fijo), participación (parte de la renta y la plusvalía) o mixto: deuda durante la obra que pasa a participación al abrir.</li></ul></div>
+<div class="card"><h2>Administración</h2><ul><li><b>Operador del activo:</b> gestiona el hotel, edificio o campo con un contrato.</li><li><b>Sociedad del proyecto:</b> es dueña, recibe los ingresos y paga los gastos.</li><li><b>Fracta:</b> verifica inversionistas, lleva el registro, informa y calcula los repartos. No custodia el dinero.</li><li>El dinero entra a una cuenta bancaria separada por proyecto y se libera por hitos de obra certificados.</li></ul></div>
+<div class="card"><h2>Repartos</h2><ul><li>Ingresos del activo − gastos de operación y administración = monto a repartir.</li><li>Ese monto se divide según los tokens de cada persona. Ejemplo: si hay 1.000 UF para repartir y tienes el 2% de los tokens, recibes 20 UF.</li><li>Con deuda, en cambio, se recibe el interés pactado y la devolución del capital.</li><li>Si el activo no genera excedentes, no hay reparto. No se garantiza rentabilidad.</li></ul></div>
+<div class="card"><h2>Salida</h2><ul><li>Pago de la deuda, venta del activo o cesión de los tokens a otra persona verificada, con aprobación del administrador.</li><li>La liquidez es limitada: puede tomar tiempo encontrar comprador.</li></ul></div></div>`};
+function draw(){if(!T[S.role].some(t=>t[0]==S.tab))S.tab=T[S.role][0][0];document.querySelectorAll("[data-role]").forEach(b=>{b.className=b.dataset.role==S.role?"on":"";b.setAttribute("aria-pressed",b.dataset.role==S.role)});
+document.getElementById("tabs").innerHTML=T[S.role].map(t=>`<button data-tab="${t[0]}" class="${t[0]==S.tab?"on":""}">${t[1]}</button>`).join("");document.getElementById("view").innerHTML=V[S.tab]();save()}
+document.addEventListener("change",e=>{if(e.target.id=="sel"){S.sel=+e.target.value;say("");draw()}});
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+if(d.role){S.role=d.role;say("");draw()}else if(d.tab){S.tab=d.tab;say("");draw()}else if(d.go){S.sel=+d.go;S.tab="invertir";say("");draw()}
+else if(d.pay){const s=S.subs[d.pay];if(s.ok)return;s.ok=1;const p=S.p[s.p];p.h[YO]=(p.h[YO]||0)+s.a;log(`Pago confirmado: ${s.a} tokens emitidos en ${p.n}`);draw();say("Pago confirmado y tokens emitidos.")}
+else if(d.hito){const p=S.p[S.sel],m=p.m[d.hito];m[1]=m[1]?0:1;log(`Hito "${m[0]}" de ${p.n}: ${m[1]?"cumplido":"pendiente"}`);draw()}
+else if(b.id=="close"){const p=S.p[S.sel];S.reg.unshift([new Date().toLocaleString("es-CL"),p.n,await sha(JSON.stringify(Object.entries(p.h)))]);log("Cierre del registro de "+p.n);draw()}
+else if(b.id=="reset"){S=base();say("Simulación reiniciada.");draw()}});
+document.addEventListener("submit",e=>{e.preventDefault();const g=i=>document.getElementById(i),p=S.p[S.sel];
+if(e.target.id=="fk"){if(!rutOk(g("rut").value))return say("El RUT no es válido.",1);S.kyc=true;log("Identidad verificada (simulada)");draw();say("Identidad verificada. Ya puedes invertir.")}
+if(e.target.id=="fi"){const a=+g("amt").value,pend=S.subs.filter(s=>!s.ok&&s.p==S.sel).reduce((x,s)=>x+s.a,0);if(!g("ok").checked)return say("Debes aceptar el contrato.",1);if(!Number.isInteger(a)||a<1)return say("Ingresa un monto entero desde 1 UF.",1);if(sum(p)+pend+a>p.meta)return say("El monto supera lo disponible en el proyecto.",1);S.subs.unshift({p:S.sel,a});log(`Contrato firmado: ${a} UF en ${p.n}`);S.tab="portafolio";draw();say("Contrato firmado. Falta que el administrador confirme el pago.")}
+if(e.target.id=="fd"){const i=+g("ing").value,x=+g("gas").value,t=i-x;if(!(t>0))return say("No hay excedente para repartir: los gastos igualan o superan los ingresos.",1);const tot=sum(p),r=Object.entries(p.h).map(([n,k])=>[n,pct(k,tot),Math.round(t*k/tot*1e4)/1e4]);S.dist.unshift({n:p.n,i,g:x,t,r,y:(r.find(z=>z[0]==YO)||[])[2]||0});log(`Reparto de ${t} UF en ${p.n}`);draw();say("Reparto realizado según la participación de cada uno.")}});
+draw();
+</script></body></html>
