@@ -43,6 +43,7 @@ section{padding:92px 0}
 .kicker{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px}
 h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15;letter-spacing:-.015em;color:var(--teal);max-width:720px}
 .sub{color:var(--muted);font-size:18px;max-width:680px;margin-top:14px}
+.film{width:100%;max-width:920px;margin:36px auto 0;border-radius:22px;box-shadow:0 30px 70px rgba(15,61,62,.25);background:#000;aspect-ratio:16/9}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
 .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;transition:box-shadow .2s,transform .2s}
 .card:hover{box-shadow:0 18px 40px rgba(15,61,62,.10);transform:translateY(-3px)}
@@ -92,7 +93,7 @@ footer .brand{color:#fff;margin-bottom:14px}
     <span class="soon">Pronto</span><br><span class="eyebrow">Tokenización y crowdfunding de activos reales</span>
     <h1>Los grandes proyectos, ahora <em>en fracciones</em>.</h1>
     <p class="lead">Fracta permite financiar hoteles, edificios, campos y otros proyectos reales dividiéndolos en participaciones digitales. Verificas tu identidad, firmas e inviertes desde tu teléfono.</p>
-    <div class="cta"><a class="btn btn-gold" href="#contacto">Quiero acceso anticipado</a><a class="btn btn-line" href="#proyectos">Tengo un proyecto</a></div>
+    <div class="cta"><a class="btn btn-gold" href="#contacto">Quiero acceso anticipado</a><a class="btn btn-line" href="#video">Ver el video</a></div>
     <div class="trust">
       <div><b>Identidad verificada</b>Lectura de cédula y biometría</div>
       <div><b>Blockchain abierta</b>Código abierto, con permisos</div>
@@ -101,6 +102,15 @@ footer .brand{color:#fff;margin-bottom:14px}
   </div>
   <div class="phones"><img src="assets/app-1.jpg" alt="Pantalla de proyectos de la app Fracta"><img src="assets/app-4.jpg" alt="Pantalla de portafolio de la app Fracta"></div>
 </div></div>
+
+<section id="video" class="alt" style="padding-top:72px;padding-bottom:72px"><div class="wrap" style="text-align:center">
+  <div class="kicker">Fracta en 34 segundos</div>
+  <h2 style="margin:0 auto">Mira cómo un gran proyecto se convierte en fracciones.</h2>
+  <video class="film" controls playsinline preload="metadata" poster="assets/poster.jpg">
+    <source src="assets/fracta.mp4" type="video/mp4">
+    Tu navegador no puede reproducir este video.
+  </video>
+</div></section>
 
 <section id="como"><div class="wrap">
   <div class="kicker">Cómo funciona</div>
@@ -112,7 +122,7 @@ footer .brand{color:#fff;margin-bottom:14px}
   </div>
 </div></section>
 
-<section id="activos" class="alt"><div class="wrap">
+<section id="activos"><div class="wrap">
   <div class="kicker">Activos</div>
   <h2>Una plataforma, muchos tipos de proyecto.</h2>
   <p class="sub">Cada proyecto vive en su propia sociedad, con su cuenta separada y sus propios documentos. El primero es un hotel en desarrollo.</p>
